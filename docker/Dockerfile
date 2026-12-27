@@ -1,6 +1,12 @@
-FROM ubuntu:latest
+# NOTE (Legacy / Deprecated):
+# This Dockerfile was originally written in 2019 for Ubuntu 18.04 / Python 3.6.
+# Packages such as `python-dev`, `python-numpy`, `python-protobuf`, and `libatlas-dev`
+# have been removed from recent Ubuntu releases, and `dlib` should now be installed
+# via `pip install dlib` (with `cmake` installed) on a pinned Python 3.x base image
+# (e.g., `FROM python:3.10-slim`) rather than `FROM ubuntu:latest`.
+# For local usage on modern systems, prefer running `./setup.sh` in a Python 3 venv.
 
-MAINTAINER Qhan <qhan@ailabs.tw>
+FROM ubuntu:latest
 
 ## -----------------------------------------------------------------------------
 ## Install libraries
