@@ -1,8 +1,14 @@
-brew install boost-python3
+#!/usr/bin/env bash
+set -euo pipefail
 
-pip3.6 install -r requirements.txt
+# On macOS, install CMake/Boost if needed to build dlib from source.
+# On Ubuntu/Debian: sudo apt-get install -y build-essential cmake libboost-all-dev
+if [[ "$(uname)" == "Darwin" ]] && command -v brew >/dev/null 2>&1; then
+    brew install cmake boost-python3
+fi
 
-wget http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
-bzip2 -vd shape_predictor_68_face_landmarks.dat.bz2
+python3 -m pip install -r requirements.txt
+
 mkdir -vp model
-mv -v shape_predictor_68_face_landmarks.dat model
+curl -fL "https://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2" -o model/shape_predictor_68_face_landmarks.dat.bz2
+bzip2 -dfv model/shape_predictor_68_face_landmarks.dat.bz2

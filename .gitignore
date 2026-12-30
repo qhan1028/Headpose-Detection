@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Downloaded model weights and outputs
+model/*.dat
+model/*.bz2
+*.dat.bz2
+res/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

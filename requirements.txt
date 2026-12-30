@@ -1,3 +1,5 @@
-dlib
-numpy
-opencv-python
+# Requires CMake and a C++ compiler to build dlib if no prebuilt wheel is available.
+# Note: headpose.py uses `np.int` (removed in NumPy 1.24); pin numpy<1.24 or replace `np.int` with `int`.
+dlib>=19.22.0
+numpy>=1.19.0,<1.24.0
+opencv-python>=4.5.0
